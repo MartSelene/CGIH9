@@ -1,4 +1,4 @@
-#include<iostream>
+﻿#include<iostream>
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
@@ -22,11 +22,15 @@ rot = 0.0f;
 
 //For model
 float	hombro = 0.0f;
-
+float	codo = 0.0f;
+float	wrist = 0.0f;
+float dedo1_art1 = 0.0f, dedo1_art2 = 0.0f;
+float dedo2_art1 = 0.0f, dedo2_art2 = 0.0f;
+float dedo3_art1 = 0.0f, dedo3_art2 = 0.0f;
 
 int main() {
 	glfwInit();
-	//Verificaci�n de compatibilidad 
+	//Verificación de compatibilidad 
 	// Set all the required options for GLFW
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -41,7 +45,7 @@ int main() {
 
 	glfwGetFramebufferSize(window, &screenWidth, &screenHeight);
 
-	//Verificaci�n de errores de creacion  ventana
+	//Verificación de errores de creacion  ventana
 	if (nullptr == window)
 	{
 		std::cout << "Failed to create GLFW window" << std::endl;
@@ -53,7 +57,7 @@ int main() {
 	glfwMakeContextCurrent(window);
 	glewExperimental = GL_TRUE;
 
-	//Verificaci�n de errores de inicializaci�n de glew
+	//Verificación de errores de inicialización de glew
 
 	if (GLEW_OK != glewInit()) {
 		std::cout << "Failed to initialise GLEW" << std::endl;
@@ -208,6 +212,85 @@ int main() {
 		glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
 		glDrawArrays(GL_TRIANGLES, 0, 36);//A
 
+		//Antebrazo
+		model =  glm::translate(modelTemp, glm::vec3(1.5f, 0.0f, 0.0f));
+		model = glm::rotate(model, glm::radians(codo), glm::vec3(0.0f, 1.0f, 0.0f)); //codo
+		modelTemp = model = glm::translate(model, glm::vec3(1.0f, 0.0f, 0.0f));
+		model = glm::scale(model, glm::vec3(2.0f, 1.0f, 1.0f));
+		color = glm::vec3(1.0f, 0.0f, 0.0f);
+		glUniform3fv(uniformColor, 1, glm::value_ptr(color));
+		glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
+		glDrawArrays(GL_TRIANGLES, 0, 36);//A
+
+		//Mano 
+		model = glm::translate(modelTemp, glm::vec3(1.0f, 0.0f, 0.0f));
+		model = glm::rotate(model, glm::radians(wrist), glm::vec3(0.0f, 0.0f, 1.0f)); //Muñeca 
+		modelTemp = model = glm::translate(model, glm::vec3(0.25f, 0.0f, 0.0f));
+		modelTemp2 = modelTemp;
+		model = glm::scale(model, glm::vec3(0.5f, 1.0f, 1.0f));
+		color = glm::vec3(0.0f, 0.0f, 1.0f);
+		glUniform3fv(uniformColor, 1, glm::value_ptr(color));
+		glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
+		glDrawArrays(GL_TRIANGLES, 0, 36);//A
+
+		//Dedo 1 (índice)
+		glm::mat4 modelDedo1 = glm::mat4(1.0f);
+		model = glm::translate(modelTemp2, glm::vec3(0.25f, 0.3f, 0.0f));
+		model = glm::rotate(model, glm::radians(dedo1_art1), glm::vec3(0.0f, 0.0f, 1.0f));
+		modelDedo1 = model = glm::translate(model, glm::vec3(0.45f, 0.0f, 0.0f));
+		model = glm::scale(model, glm::vec3(0.9f, 0.3f, 0.3f));
+		color = glm::vec3(1.0f, 1.0f, 0.0f); //amarillo
+		glUniform3fv(uniformColor, 1, glm::value_ptr(color));
+		glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
+		glDrawArrays(GL_TRIANGLES, 0, 36);
+
+		model = glm::rotate(modelDedo1, glm::radians(dedo1_art2), glm::vec3(0.0f, 0.0f, 1.0f));
+		model = glm::translate(model, glm::vec3(0.35f, 0.0f, 0.0f));
+		model = glm::scale(model, glm::vec3(0.7f, 0.25f, 0.25f));
+		color = glm::vec3(1.0f, 0.5f, 0.0f); //naranja
+		glUniform3fv(uniformColor, 1, glm::value_ptr(color));
+		glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
+		glDrawArrays(GL_TRIANGLES, 0, 36);
+
+
+		//Dedo 2 (medio)
+		glm::mat4 modelDedo2 = glm::mat4(1.0f);
+		model = glm::translate(modelTemp2, glm::vec3(0.25f, 0.0f, 0.0f));
+		model = glm::rotate(model, glm::radians(dedo2_art1), glm::vec3(0.0f, 0.0f, 1.0f));
+		modelDedo2 = model = glm::translate(model, glm::vec3(0.45f, 0.0f, 0.0f));
+		model = glm::scale(model, glm::vec3(0.9f, 0.3f, 0.3f));
+		color = glm::vec3(0.0f, 1.0f, 1.0f); //cian
+		glUniform3fv(uniformColor, 1, glm::value_ptr(color));
+		glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
+		glDrawArrays(GL_TRIANGLES, 0, 36);
+
+		model = glm::rotate(modelDedo2, glm::radians(dedo2_art2), glm::vec3(0.0f, 0.0f, 1.0f));
+		model = glm::translate(model, glm::vec3(0.35f, 0.0f, 0.0f));
+		model = glm::scale(model, glm::vec3(0.7f, 0.25f, 0.25f));
+		color = glm::vec3(0.5f, 0.0f, 1.0f); //morado
+		glUniform3fv(uniformColor, 1, glm::value_ptr(color));
+		glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
+		glDrawArrays(GL_TRIANGLES, 0, 36);
+
+
+		//Dedo 3 (anular)
+		glm::mat4 modelDedo3 = glm::mat4(1.0f);
+		model = glm::translate(modelTemp2, glm::vec3(0.25f, -0.3f, 0.0f));
+		model = glm::rotate(model, glm::radians(dedo3_art1), glm::vec3(0.0f, 0.0f, 1.0f));
+		modelDedo3 = model = glm::translate(model, glm::vec3(0.45f, 0.0f, 0.0f));
+		model = glm::scale(model, glm::vec3(0.9f, 0.3f, 0.3f));
+		color = glm::vec3(1.0f, 0.0f, 1.0f); //magenta
+		glUniform3fv(uniformColor, 1, glm::value_ptr(color));
+		glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
+		glDrawArrays(GL_TRIANGLES, 0, 36);
+
+		model = glm::rotate(modelDedo3, glm::radians(dedo3_art2), glm::vec3(0.0f, 0.0f, 1.0f));
+		model = glm::translate(model, glm::vec3(0.35f, 0.0f, 0.0f));
+		model = glm::scale(model, glm::vec3(0.7f, 0.25f, 0.25f));
+		color = glm::vec3(0.6f, 0.3f, 0.1f); //café
+		glUniform3fv(uniformColor, 1, glm::value_ptr(color));
+		glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
+		glDrawArrays(GL_TRIANGLES, 0, 36);;
 
 		glBindVertexArray(0);
 
@@ -247,6 +330,49 @@ int main() {
 		 hombro += 0.18f;
 	 if (glfwGetKey(window, GLFW_KEY_F) == GLFW_PRESS)
 		 hombro -= 0.18f;
+	 if (glfwGetKey(window, GLFW_KEY_C) == GLFW_PRESS)
+		 codo += 0.18f;
+	 if (glfwGetKey(window, GLFW_KEY_O) == GLFW_PRESS)
+		 codo-= 0.18f;
+	 if (glfwGetKey(window, GLFW_KEY_M) == GLFW_PRESS)
+		 wrist += 0.18f;
+	 if (glfwGetKey(window, GLFW_KEY_N) == GLFW_PRESS)
+		 wrist -= 0.18f;
+	 //Dedo 1 (índice) - articulación 1 (nudillo)
+	 if (glfwGetKey(window, GLFW_KEY_T) == GLFW_PRESS)
+		 dedo1_art1 += 0.18f;
+	 if (glfwGetKey(window, GLFW_KEY_G) == GLFW_PRESS)
+		 dedo1_art1 -= 0.18f;
+
+	 //Dedo 1 (índice) - articulación 2 (falange)
+	 if (glfwGetKey(window, GLFW_KEY_Y) == GLFW_PRESS)
+		 dedo1_art2 += 0.18f;
+	 if (glfwGetKey(window, GLFW_KEY_H) == GLFW_PRESS)
+		 dedo1_art2 -= 0.18f;
+
+	 //Dedo 2 (medio) - articulación 1 (nudillo)
+	 if (glfwGetKey(window, GLFW_KEY_U) == GLFW_PRESS)
+		 dedo2_art1 += 0.18f;
+	 if (glfwGetKey(window, GLFW_KEY_J) == GLFW_PRESS)
+		 dedo2_art1 -= 0.18f;
+
+	 //Dedo 2 (medio) - articulación 2 (falange)
+	 if (glfwGetKey(window, GLFW_KEY_I) == GLFW_PRESS)
+		 dedo2_art2 += 0.18f;
+	 if (glfwGetKey(window, GLFW_KEY_K) == GLFW_PRESS)
+		 dedo2_art2 -= 0.18f;
+
+	 //Dedo 3 (anular) - articulación 1 (nudillo)
+	 if (glfwGetKey(window, GLFW_KEY_P) == GLFW_PRESS)
+		 dedo3_art1 += 0.18f;
+	 if (glfwGetKey(window, GLFW_KEY_L) == GLFW_PRESS)
+		 dedo3_art1 -= 0.18f;
+
+	 //Dedo 3 (anular) - articulación 2 (falange)
+	 if (glfwGetKey(window, GLFW_KEY_N) == GLFW_PRESS)
+		 dedo3_art2 += 0.18f;
+	 if (glfwGetKey(window, GLFW_KEY_M) == GLFW_PRESS)
+		 dedo3_art2 -= 0.18f;
  }
 
 
